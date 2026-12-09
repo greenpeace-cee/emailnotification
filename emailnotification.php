@@ -2,8 +2,6 @@
 
 require_once 'emailnotification.civix.php';
 
-use CRM_Emailnotification_ExtensionUtil as E;
-
 /**
  * Implements hook_civicrm_config().
  *
