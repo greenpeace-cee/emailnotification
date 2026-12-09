@@ -51,6 +51,7 @@ return [
         'note_rows' => 4,
         'column_name' => 'message_template',
         'fk_entity' => 'MessageTemplate',
+        'fk_entity_on_delete' => 'set_null',
         'is_active' => TRUE,
       ],
       'match' => [
