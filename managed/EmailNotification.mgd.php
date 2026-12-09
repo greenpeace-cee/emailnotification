@@ -24,7 +24,6 @@ return [
         'help_pre' => '',
         'help_post' => '',
         'collapse_adv_display' => TRUE,
-        'created_date' => '2024-10-01 11:27:35',
         'is_public' => FALSE,
         'icon' => '',
       ],
