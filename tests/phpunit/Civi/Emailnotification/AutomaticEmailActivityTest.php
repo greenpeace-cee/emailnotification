@@ -15,13 +15,14 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * Automatic Email activities carry a message template and its variables in
- * the Email_Notification custom fields.
+ * the Email_Notification custom fields, which no other activity type has.
  *
  * Callers create them with API4 Activity.create, with the fields addressed by
  * group and field name. The template ID, the variables (a JSON object), the
  * activity type's value and the source and target contact IDs are strings,
- * assignee IDs are integers. The activity type can also be passed by name. The values are read back by custom field ID from the
- * parameters of the Activity pre hook.
+ * assignee IDs are integers. The activity type can also be passed by name.
+ * The values are read back by custom field ID from the parameters of the
+ * Activity pre hook.
  *
  * @group headless
  */
@@ -138,6 +139,23 @@ class AutomaticEmailActivityTest extends TestCase implements HeadlessInterface, 
     $this->assertSame((int) $typeValue, $stored['activity_type_id']);
     $this->assertSame($templateId, $stored['Email_Notification.Message_Template']);
     $this->assertSame($variables, $stored['Email_Notification.Template_Variables']);
+  }
+
+  public function testFieldsOnlyApplyToAutomaticEmail(): void {
+    $this->assertSame(
+      ['Email_Notification.Message_Template', 'Email_Notification.Template_Variables'],
+      $this->getEmailNotificationFields('Automatic Email')
+    );
+    $this->assertSame([], $this->getEmailNotificationFields('Meeting'));
+  }
+
+  private function getEmailNotificationFields(string $activityType): array {
+    $fields = Activity::getFields(FALSE)
+      ->setAction('create')
+      ->addValue('activity_type_id:name', $activityType)
+      ->execute()
+      ->column('name');
+    return array_values(preg_grep('/^Email_Notification\./', $fields));
   }
 
 }

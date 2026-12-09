@@ -15,14 +15,10 @@ return [
         'title' => E::ts('Email Notification'),
         'table_name' => 'civicrm_value_email_notification',
         'extends' => 'Activity',
-        'extends_entity_column_value' => [
-          \Civi\Api4\OptionValue::get(FALSE)
-            ->addSelect('value')
-            ->addWhere('option_group_id:name', '=', 'activity_type')
-            ->addWhere('name', '=', 'Automatic Email')
-            ->execute()
-            ->first()['value']
-        ],
+        // AutomaticEmail.mgd.php sorts first, so core creates the activity type
+        // before this group. A missing or inactive type would be dropped
+        // silently, and the group would apply to every activity type.
+        'extends_entity_column_value:name' => ['Automatic Email'],
         'style' => 'Inline',
         'collapse_display' => TRUE,
         'help_pre' => '',
