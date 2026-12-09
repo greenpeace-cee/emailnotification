@@ -2,7 +2,7 @@
 <extension key="emailnotification" type="module">
   <file>emailnotification</file>
   <name>Email Notification</name>
-  <description>Send email notifications for activities</description>
+  <description>Activity type and custom fields for email notifications</description>
   <license>AGPL-3.0</license>
   <maintainer>
     <author>Patrick Figel</author>
