@@ -122,12 +122,12 @@ class AutomaticEmailActivityTest extends TestCase implements HeadlessInterface, 
       ->execute()
       ->indexBy('name')
       ->column('id');
-    // Newer core versions pass the template ID on to the hook as an integer.
+    // The hook gets the template ID as an integer.
     $this->assertSame([
-      'template' => (string) $templateId,
+      'template' => $templateId,
       'variables' => $variables,
     ], [
-      'template' => (string) $this->preHookCustomValues[$fieldIds['Message_Template']],
+      'template' => $this->preHookCustomValues[$fieldIds['Message_Template']],
       'variables' => $this->preHookCustomValues[$fieldIds['Template_Variables']],
     ]);
 
