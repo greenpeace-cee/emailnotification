@@ -26,6 +26,7 @@ return [
         'collapse_adv_display' => TRUE,
         'is_public' => FALSE,
         'icon' => '',
+        'is_active' => TRUE,
       ],
       'match' => [
         'name',
@@ -50,6 +51,7 @@ return [
         'note_rows' => 4,
         'column_name' => 'message_template',
         'fk_entity' => 'MessageTemplate',
+        'is_active' => TRUE,
       ],
       'match' => [
         'name',
@@ -73,6 +75,7 @@ return [
         'note_columns' => 60,
         'note_rows' => 4,
         'column_name' => 'template_variables',
+        'is_active' => TRUE,
       ],
       'match' => [
         'name',
